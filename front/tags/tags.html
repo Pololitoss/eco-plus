@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Catégories | eco+</title>
+	<meta name="description" content="Explorez les réformes écologiques par catégorie: transport, énergie, eau, biodiversité et plus.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="tags.css">
+</head>
+<body>
+	<!-- Header -->
+	<header class="top-bar">
+		<div class="top-bar-inner">
+			<button id="burger" class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="side-panel">
+				<span class="burger-line"></span>
+				<span class="burger-line"></span>
+				<span class="burger-line"></span>
+			</button>
+			
+			<a href="../main/main.html" class="brand">
+				<svg class="brand-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2Z" stroke="currentColor" stroke-width="1.5"/>
+					<path d="M12 6C12 6 7 9 7 14C7 17 9 19 12 19C15 19 17 17 17 14C17 9 12 6 12 6Z" fill="currentColor" opacity="0.15"/>
+					<path d="M12 6C12 6 7 9 7 14C7 17 9 19 12 19C15 19 17 17 17 14C17 9 12 6 12 6Z" stroke="currentColor" stroke-width="1.5"/>
+				</svg>
+				<span class="brand-text">eco+</span>
+			</a>
+		</div>
+	</header>
+
+	<!-- Side Panel -->
+	<aside id="side-panel" class="side-panel" aria-hidden="true">
+		<div class="side-panel-header">
+			<span class="side-panel-title">Menu</span>
+			<button id="close-panel" class="close-panel" aria-label="Fermer le menu">
+				<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+				</svg>
+			</button>
+		</div>
+		<nav class="side-nav" aria-label="Navigation principale">
+			<a class="side-link" href="../main/main.html">
+				<svg viewBox="0 0 24 24" fill="none"><path d="M3 9L12 2L21 9V20C21 21 20 22 19 22H5C4 22 3 21 3 20V9Z" stroke="currentColor" stroke-width="1.5"/></svg>
+				<span>Accueil</span>
+			</a>
+			<a class="side-link" href="../add/add.html">
+				<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+				<span>Ajouter une réforme</span>
+			</a>
+			<a class="side-link" href="../graph/graph.html">
+				<svg viewBox="0 0 24 24" fill="none"><path d="M3 3V21H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 14L12 9L16 13L21 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+				<span>Graphiques</span>
+			</a>
+			<a class="side-link active" href="../tags/tags.html">
+				<svg viewBox="0 0 24 24" fill="none"><path d="M4 9H20M4 15H20M10 3L8 21M16 3L14 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+				<span>Catégories</span>
+			</a>
+			<a class="side-link" href="../admin/admin.html">
+				<svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22" stroke="currentColor" stroke-width="1.5"/><path d="M17 12L22 12M22 8V16L17 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				<span>Administration</span>
+			</a>
+		</nav>
+	</aside>
+	<div id="overlay" class="overlay" aria-hidden="true"></div>
+
+	<!-- Main Content -->
+	<main class="content">
+		<section class="hero">
+			<h1 class="hero-title">Catégories</h1>
+			<p class="hero-subtitle">Explorez les réformes par domaine d'action</p>
+		</section>
+
+		<!-- Categories Grid -->
+		<section class="categories-section">
+			<div id="categories-grid" class="categories-grid">
+				<!-- Transport -->
+				<a href="../main/main.html?category=transport" class="category-card" data-category="transport">
+					<div class="category-icon">🚲</div>
+					<h2 class="category-name">Transport & Mobilité</h2>
+					<p class="category-description">Pistes cyclables, transports en commun, zones piétonnes, bornes électriques</p>
+					<div class="category-count"><span id="count-transport">0</span> réformes</div>
+				</a>
+
+				<!-- Énergie -->
+				<a href="../main/main.html?category=energie" class="category-card" data-category="energie">
+					<div class="category-icon">⚡</div>
+					<h2 class="category-name">Énergie & Bâtiment</h2>
+					<p class="category-description">Panneaux solaires, rénovation thermique, éclairage LED, bâtiments passifs</p>
+					<div class="category-count"><span id="count-energie">0</span> réformes</div>
+				</a>
+
+				<!-- Urbanisme -->
+				<a href="../main/main.html?category=urbanisme" class="category-card" data-category="urbanisme">
+					<div class="category-icon">🏙️</div>
+					<h2 class="category-name">Urbanisme & Aménagement</h2>
+					<p class="category-description">Espaces verts, îlots de fraîcheur, désimperméabilisation, végétalisation</p>
+					<div class="category-count"><span id="count-urbanisme">0</span> réformes</div>
+				</a>
+
+				<!-- Déchets -->
+				<a href="../main/main.html?category=dechets" class="category-card" data-category="dechets">
+					<div class="category-icon">♻️</div>
+					<h2 class="category-name">Déchets & Économie circulaire</h2>
+					<p class="category-description">Compostage, recyclage, réduction des déchets, ressourceries</p>
+					<div class="category-count"><span id="count-dechets">0</span> réformes</div>
+				</a>
+
+				<!-- Biodiversité -->
+				<a href="../main/main.html?category=biodiversite" class="category-card" data-category="biodiversite">
+					<div class="category-icon">🌿</div>
+					<h2 class="category-name">Biodiversité & Nature</h2>
+					<p class="category-description">Corridors écologiques, ruches urbaines, jardins partagés, arbres</p>
+					<div class="category-count"><span id="count-biodiversite">0</span> réformes</div>
+				</a>
+
+				<!-- Eau -->
+				<a href="../main/main.html?category=eau" class="category-card" data-category="eau">
+					<div class="category-icon">💧</div>
+					<h2 class="category-name">Eau & Ressources</h2>
+					<p class="category-description">Récupération d'eau de pluie, bassins de rétention, fontaines, assainissement</p>
+					<div class="category-count"><span id="count-eau">0</span> réformes</div>
+				</a>
+			</div>
+		</section>
+
+		<!-- Recent Reforms by Category -->
+		<section class="recent-section">
+			<h2 class="section-title">Dernières réformes</h2>
+			<div id="recent-reforms" class="recent-grid">
+				<!-- Dynamically populated -->
+			</div>
+		</section>
+	</main>
+
+	<!-- Footer -->
+	<footer class="footer">
+		<div class="footer-content">
+			<p>© 2026 eco+ · Vers un avenir durable</p>
+		</div>
+	</footer>
+
+	<script src="tags.js"></script>
+</body>
+</html>

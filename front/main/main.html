@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>eco+ | Réformes Écologiques Locales</title>
+		<meta
+			name="description"
+			content="Découvrez les réformes écologiques des villes françaises et leurs impacts environnementaux."
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="main.css" />
+	</head>
+	<body>
+		<!-- Burger Menu -->
+		<header class="top-bar">
+			<div class="top-bar-inner">
+				<button id="burger" class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="side-panel">
+					<span class="burger-line"></span>
+					<span class="burger-line"></span>
+					<span class="burger-line"></span>
+				</button>
+				
+				<a href="#" class="brand">
+					<svg class="brand-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2Z" stroke="currentColor" stroke-width="1.5"/>
+						<path d="M12 6C12 6 7 9 7 14C7 17 9 19 12 19C15 19 17 17 17 14C17 9 12 6 12 6Z" fill="currentColor" opacity="0.15"/>
+						<path d="M12 6C12 6 7 9 7 14C7 17 9 19 12 19C15 19 17 17 17 14C17 9 12 6 12 6Z" stroke="currentColor" stroke-width="1.5"/>
+					</svg>
+					<span class="brand-text">eco+</span>
+				</a>
+				
+				<div class="search-box">
+					<svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5"/>
+						<path d="M16 16L20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+					</svg>
+					<label for="global-search" class="sr-only">Rechercher</label>
+					<input
+						id="global-search"
+						type="search"
+						placeholder="Rechercher une ville..."
+						autocomplete="off"
+					/>
+				</div>
+				
+			</div>
+		</header>
+
+		<!-- Side Panel Menu -->
+		<aside id="side-panel" class="side-panel" aria-hidden="true">
+			<div class="side-panel-header">
+				<span class="side-panel-title">Menu</span>
+				<button id="close-panel" class="close-panel" aria-label="Fermer le menu">
+					<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+					</svg>
+				</button>
+			</div>
+			<nav class="side-nav" aria-label="Navigation principale">
+				<a class="side-link" href="../main/main.html">
+					<svg viewBox="0 0 24 24" fill="none"><path d="M3 9L12 2L21 9V20C21 21 20 22 19 22H5C4 22 3 21 3 20V9Z" stroke="currentColor" stroke-width="1.5"/></svg>
+					<span>Accueil</span>
+				</a>
+				<a class="side-link" href="../add/add.html">
+					<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+					<span>Ajouter une réforme</span>
+				</a>
+				<a class="side-link" href="../graph/graph.html">
+					<svg viewBox="0 0 24 24" fill="none"><path d="M3 3V21H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 14L12 9L16 13L21 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+					<span>Graphiques</span>
+				</a>
+				<a class="side-link" href="../tags/tags.html">
+					<svg viewBox="0 0 24 24" fill="none"><path d="M4 9H20M4 15H20M10 3L8 21M16 3L14 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+					<span>Catégories</span>
+				</a>
+				<a class="side-link" href="../admin/admin.html">
+					<svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22" stroke="currentColor" stroke-width="1.5"/><path d="M17 12L22 12M22 8V16L17 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+					<span>Administration</span>
+				</a>
+			</nav>
+		</aside>
+		<div id="overlay" class="overlay" aria-hidden="true"></div>
+
+		<!-- Main Content -->
+		<main class="content">
+			<!-- Hero Section -->
+			<section class="hero">
+				<h1 class="hero-title">Réformes Écologiques</h1>
+				<p class="hero-subtitle">Explorez les initiatives vertes de votre ville</p>
+			</section>
+
+			<!-- Filter Controls -->
+			<section class="filter-bar">
+				<div class="filter-controls">
+					<div class="filter-group">
+						<label for="filter-city" class="filter-label">Ville</label>
+						<select id="filter-city" class="filter-select">
+							<option value="">Toutes les villes</option>
+						</select>
+					</div>
+					<div class="filter-group">
+						<label for="filter-sort" class="filter-label">Trier par</label>
+						<select id="filter-sort" class="filter-select">
+							<option value="recent">Plus récent</option>
+							<option value="oldest">Plus ancien</option>
+							<option value="score-high">Meilleur score</option>
+							<option value="score-low">Score le plus bas</option>
+							<option value="city-az">Ville A-Z</option>
+						</select>
+					</div>
+					<div class="filter-group">
+						<label for="filter-category" class="filter-label">Catégorie</label>
+						<select id="filter-category" class="filter-select">
+							<option value="">Toutes les catégories</option>
+						<option value="transport">Transport</option>
+						<option value="energie">Énergie</option>
+						<option value="urbanisme">Urbanisme</option>
+						<option value="dechets">Déchets</option>
+						<option value="biodiversite">Biodiversité</option>
+						<option value="eau">Eau</option>
+						</select>
+					</div>
+				</div>
+				<div class="results-count">
+					<span id="results-count">0</span> réformes trouvées
+				</div>
+			</section>
+
+			<!-- Articles Grid -->
+			<section id="articles" class="section">
+				<div id="articles-list" class="articles-grid" aria-live="polite"></div>
+				<div id="loading-state" class="loading-state" style="display: none;">
+					<div class="loading-spinner"></div>
+					<p>Chargement des réformes...</p>
+				</div>
+				<div id="empty-state" class="empty-state" style="display: none;">
+					<svg viewBox="0 0 24 24" fill="none" class="empty-icon">
+						<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+						<path d="M8 15C8 15 9.5 17 12 17C14.5 17 16 15 16 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+						<circle cx="9" cy="10" r="1" fill="currentColor"/>
+						<circle cx="15" cy="10" r="1" fill="currentColor"/>
+					</svg>
+					<h3>Aucune réforme trouvée</h3>
+					<p>Essayez de modifier vos filtres ou d'ajouter une nouvelle réforme.</p>
+					<a href="../add/add.html" class="btn-primary">Ajouter une réforme</a>
+				</div>
+			</section>
+		</main>
+
+		<!-- Footer -->
+		<footer class="footer">
+			<div class="footer-content">
+				<p>© 2026 eco+ · Vers un avenir durable</p>
+			</div>
+		</footer>
+
+		<!-- Scripts -->
+		<script src="api.js"></script>
+		<script src="main.js"></script>
+	</body>
+</html>

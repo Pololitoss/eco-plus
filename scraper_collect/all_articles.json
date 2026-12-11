@@ -1,0 +1,97 @@
+[
+  {
+    "title": "Une cour d'école transformée en jardin",
+    "date": "12/05/2025",
+    "description": "Le bitume laisse place à des arbres et à un sol qui absorbe la pluie.",
+    "link": null,
+    "image": null,
+    "type": [
+      "Reportage"
+    ],
+    "themes": [
+      "Renaturation",
+      "Adaptation"
+    ],
+    "impacts": [
+      "Vagues de chaleur"
+    ]
+  },
+  {
+    "title": "Un plan communal contre les inondations",
+    "date": "03/04/2025",
+    "description": "La commune crée des bassins et restaure les berges de sa rivière.",
+    "link": null,
+    "image": null,
+    "type": [
+      "Éclairage"
+    ],
+    "themes": [
+      "Risques naturels"
+    ],
+    "impacts": [
+      "Inondation"
+    ]
+  },
+  {
+    "title": "Des toits solaires sur les gymnases",
+    "date": "21/03/2025",
+    "description": "Trois gymnases produisent désormais une partie de leur électricité.",
+    "link": null,
+    "image": null,
+    "type": [
+      "Reportage"
+    ],
+    "themes": [
+      "Énergie renouvelable"
+    ],
+    "impacts": []
+  },
+  {
+    "title": "Un sentier littoral déplacé face à l'érosion",
+    "date": "14/02/2025",
+    "description": "Le chemin recule de quarante mètres pour laisser bouger la côte.",
+    "link": null,
+    "image": null,
+    "type": [
+      "Éclairage"
+    ],
+    "themes": [
+      "Nature",
+      "Littoral"
+    ],
+    "impacts": [
+      "Érosion"
+    ]
+  },
+  {
+    "title": "Une forêt communale mieux protégée",
+    "date": "30/01/2025",
+    "description": "Débroussaillage et points d'eau réduisent le risque d'incendie.",
+    "link": null,
+    "image": null,
+    "type": [
+      "Reportage"
+    ],
+    "themes": [
+      "Forêt",
+      "Risques naturels"
+    ],
+    "impacts": [
+      "Feux de forêt"
+    ]
+  },
+  {
+    "title": "Un marché 100 % local chaque semaine",
+    "date": "09/01/2025",
+    "description": "Les producteurs des environs vendent en direct sur la place.",
+    "link": null,
+    "image": null,
+    "type": [
+      "Initiative"
+    ],
+    "themes": [
+      "Alimentation"
+    ],
+    "impacts": []
+  }
+]

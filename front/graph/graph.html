@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphiques | eco+</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="graph.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <button id="burger" class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </button>
+            
+            <a href="../main/main.html" class="brand">
+                <svg class="brand-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2Z" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M12 6C12 6 7 9 7 14C7 17 9 19 12 19C15 19 17 17 17 14C17 9 12 6 12 6Z" fill="currentColor" opacity="0.15"/>
+                    <path d="M12 6C12 6 7 9 7 14C7 17 9 19 12 19C15 19 17 17 17 14C17 9 12 6 12 6Z" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <span class="brand-text">eco+</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Side Panel -->
+    <aside id="side-panel" class="side-panel" aria-hidden="true">
+        <div class="side-panel-header">
+            <span class="side-panel-title">Menu</span>
+            <button id="close-panel" class="close-panel" aria-label="Fermer">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+        <nav class="side-nav">
+            <a class="side-link" href="../main/main.html">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M3 9L12 2L21 9V20C21 21 20 22 19 22H5C4 22 3 21 3 20V9Z" stroke="currentColor" stroke-width="1.5"/></svg>
+                <span>Accueil</span>
+            </a>
+            <a class="side-link" href="../add/add.html">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>Ajouter une réforme</span>
+            </a>
+            <a class="side-link active" href="../graph/graph.html">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M3 3V21H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 14L12 9L16 13L21 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>Graphiques</span>
+            </a>
+            <a class="side-link" href="../tags/tags.html">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 9H20M4 15H20M10 3L8 21M16 3L14 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>Catégories</span>
+            </a>
+            <a class="side-link" href="../admin/admin.html">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22" stroke="currentColor" stroke-width="1.5"/><path d="M17 12L22 12M22 8V16L17 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Administration</span>
+            </a>
+        </nav>
+    </aside>
+    <div id="overlay" class="overlay" aria-hidden="true"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><img src="../icones/une-analyse.png" alt="" class="title-icon-large"> Analyse des Réformes</h1>
+                <p class="header-subtitle">Visualisez l'impact des décisions écologiques locales</p>
+            </div>
+        </header>
+
+        <!-- Filtres -->
+        <section class="filters-section">
+            <div class="filters-content">
+                <h2><img src="../icones/loupe.png" alt="" class="title-icon"> Filtrer les données</h2>
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="filter-city">Ville</label>
+                        <select id="filter-city" class="filter-select">
+                            <option value="">Toutes les villes</option>
+                            <!-- Options générées dynamiquement -->
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-category">Catégorie</label>
+                        <select id="filter-category" class="filter-select">
+                            <option value="">Toutes les catégories</option>
+                            <option value="transport">Transport & Mobilité</option>
+                            <option value="energie">Énergie & Bâtiment</option>
+                            <option value="urbanisme">Urbanisme & Aménagement</option>
+                            <option value="dechets">Déchets & Économie circulaire</option>
+                            <option value="biodiversite">Biodiversité & Nature</option>
+                            <option value="eau">Eau & Ressources</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-year">Année</label>
+                        <select id="filter-year" class="filter-select">
+                            <option value="">Toutes les années</option>
+                            <!-- Options générées dynamiquement -->
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistiques globales -->
+        <section class="stats-section">
+            <h2><img src="../icones/diagramme.png" alt="" class="title-icon"> Statistiques globales</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <img src="../icones/choix-multiples.png" alt="" class="stat-icon">
+                    <div class="stat-value" id="total-reforms">0</div>
+                    <div class="stat-label">Réformes enregistrées</div>
+                </div>
+                <div class="stat-card">
+                    <img src="../icones/new.png" alt="" class="stat-icon">
+                    <div class="stat-value" id="total-cities">0</div>
+                    <div class="stat-label">Villes couvertes</div>
+                </div>
+                <div class="stat-card positive">
+                    <img src="../icones/thumbup.png" alt="" class="stat-icon">
+                    <div class="stat-value" id="positive-reforms">0</div>
+                    <div class="stat-label">Réformes positives</div>
+                </div>
+                <div class="stat-card negative">
+                    <img src="../icones/thumbdown.png" alt="" class="stat-icon">
+                    <div class="stat-value" id="negative-reforms">0</div>
+                    <div class="stat-label">Réformes négatives</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Layout avec classement sticky -->
+        <div class="main-content-wrapper">
+            <!-- Classement sticky sur le côté -->
+            <aside class="ranking-section">
+                <h2>🏆 Classement</h2>
+                <p class="section-description">Score moyen des villes</p>
+                <div id="city-ranking" class="ranking-list">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </aside>
+
+            <!-- Graphiques -->
+            <section class="charts-section">
+            <h2>Visualisations des initiatives écologiques</h2>
+            
+            <!-- 1. COMPARATEUR DE VILLES -->
+            <div class="chart-container full-width">
+                <div class="chart-header">
+                    <h3>🏆 Comparaison des villes par score écologique</h3>
+                    <p class="chart-description">Comparez facilement les performances environnementales des différentes villes. Les villes avec un score supérieur à 70 sont considérées comme leaders.</p>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="cityComparisonChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 2. TOP RÉFORMES RÉPLICABLES -->
+            <div class="chart-container full-width">
+                <div class="chart-header">
+                    <h3><img src="../icones/top-10.png" alt="" class="title-icon"> Top 10 des réformes les plus impactantes</h3>
+                    <p class="chart-description">Découvrez les initiatives avec les meilleurs scores écologiques. Ces réformes peuvent servir d'inspiration pour d'autres territoires.</p>
+                </div>
+                <div id="top-reforms-list" class="reforms-list">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </div>
+
+            <!-- Grille pour 2 graphiques côte à côte -->
+            <div class="charts-grid">
+                <!-- 3. PANORAMA PAR THÉMATIQUE (Radar) -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Répartition par thématique</h3>
+                        <p class="chart-description">Vue d'ensemble des domaines d'action couverts par les réformes locales.</p>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="thematicRadarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Distribution des scores -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Distribution des scores</h3>
+                        <p class="chart-description">Visualisez la répartition des réformes selon leur efficacité écologique.</p>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="scoreDistributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. DYNAMIQUE TEMPORELLE -->
+            <div class="chart-container full-width">
+                <div class="chart-header">
+                    <h3>Évolution temporelle des initiatives</h3>
+                    <p class="chart-description">Suivez la progression des réformes écologiques au fil des années. Une tendance croissante indique une accélération de l'action climatique locale.</p>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Méthodologie -->
+            <div class="methodology-box">
+                <h3>Méthodologie de notation</h3>
+                <div class="methodology-content">
+                    <div class="methodology-item">
+                        <strong>Score 0-40 :</strong> <span class="badge badge-low">Faible impact</span>
+                        <p>Réformes avec un impact écologique limité ou controversé</p>
+                    </div>
+                    <div class="methodology-item">
+                        <strong>Score 41-70 :</strong> <span class="badge badge-medium">Impact moyen</span>
+                        <p>Initiatives positives mais perfectibles</p>
+                    </div>
+                    <div class="methodology-item">
+                        <strong>Score 71-100 :</strong> <span class="badge badge-high">Fort impact</span>
+                        <p>Réformes exemplaires à fort impact environnemental</p>
+                    </div>
+                    <p class="methodology-note">
+                        <strong>Note :</strong> Les scores sont basés sur l'impact écologique mesuré (réduction CO2, biodiversité, qualité de l'air) 
+                        et prennent en compte la faisabilité économique. Les données sont issues de déclarations officielles des municipalités.
+                    </p>
+                </div>
+            </div>
+        </section>
+        </div> <!-- Fin main-content-wrapper -->
+
+        <!-- Message si pas de données -->
+        <div id="no-data-message" class="no-data-message" style="display: none;">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 8V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="16" r="1" fill="currentColor"/>
+            </svg>
+            <h3>Aucune donnée disponible</h3>
+            <p>Ajoutez des réformes depuis la page d'ajout pour voir les statistiques et graphiques.</p>
+            <a href="../add/add.html" class="btn btn-primary">
+                <span>Ajouter une réforme</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2026 eco+ · Vers un avenir durable</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="graph.js"></script>
+    <script src="graph-main.js"></script>
+    <script>
+        // Sidebar functionality
+        const elements = {
+            burger: document.getElementById('burger'),
+            sidePanel: document.getElementById('side-panel'),
+            closePanel: document.getElementById('close-panel'),
+            overlay: document.getElementById('overlay'),
+        };
+
+        function toggleSidebar(isOpen) {
+            const open = typeof isOpen === 'boolean' ? isOpen : !elements.sidePanel.classList.contains('open');
+            elements.sidePanel.classList.toggle('open', open);
+            elements.overlay.classList.toggle('visible', open);
+            elements.burger.classList.toggle('active', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
+        elements.burger?.addEventListener('click', () => toggleSidebar());
+        elements.closePanel?.addEventListener('click', () => toggleSidebar(false));
+        elements.overlay?.addEventListener('click', () => toggleSidebar(false));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && elements.sidePanel.classList.contains('open')) {
+                toggleSidebar(false);
+            }
+        });
+    </script>
+</body>
+</html>

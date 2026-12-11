@@ -1,0 +1,50 @@
+services:
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile.db
+    container_name: mairies_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: mairies_decisions
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./init_db.sh:/docker-entrypoint-initdb.d/01-init.sh
+      - ./insert_data.py:/docker-entrypoint-initdb.d/insert_data.py
+      - ./scraper_collect/all_articles.json:/docker-entrypoint-initdb.d/all_articles.json
+      - db_data:/var/lib/mysql
+
+  backend:
+    build: ./backend
+    container_name: mairies_backend
+    restart: always
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - DB_NAME=mairies_decisions
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+  frontend:
+    build: ./front
+    container_name: mairies_frontend
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:

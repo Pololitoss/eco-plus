@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter une Réforme | eco+</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="add.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <button id="burger" class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </button>
+            
+            <a href="../main/main.html" class="brand">
+                <svg class="brand-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2Z" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M12 6C12 6 7 9 7 14C7 17 9 19 12 19C15 19 17 17 17 14C17 9 12 6 12 6Z" fill="currentColor" opacity="0.15"/>
+                    <path d="M12 6C12 6 7 9 7 14C7 17 9 19 12 19C15 19 17 17 17 14C17 9 12 6 12 6Z" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <span class="brand-text">eco+</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Side Panel -->
+    <aside id="side-panel" class="side-panel" aria-hidden="true">
+        <div class="side-panel-header">
+            <span class="side-panel-title">Menu</span>
+            <button id="close-panel" class="close-panel" aria-label="Fermer">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+        <nav class="side-nav">
+            <a class="side-link" href="../main/main.html">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M3 9L12 2L21 9V20C21 21 20 22 19 22H5C4 22 3 21 3 20V9Z" stroke="currentColor" stroke-width="1.5"/></svg>
+                <span>Accueil</span>
+            </a>
+            <a class="side-link active" href="../add/add.html">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>Ajouter une réforme</span>
+            </a>
+            <a class="side-link" href="../graph/graph.html">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M3 3V21H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 14L12 9L16 13L21 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>Graphiques</span>
+            </a>
+            <a class="side-link" href="../tags/tags.html">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 9H20M4 15H20M10 3L8 21M16 3L14 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>Catégories</span>
+            </a>
+            <a class="side-link" href="../admin/admin.html">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22" stroke="currentColor" stroke-width="1.5"/><path d="M17 12L22 12M22 8V16L17 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Administration</span>
+            </a>
+        </nav>
+    </aside>
+    <div id="overlay" class="overlay" aria-hidden="true"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <svg class="leaf-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 8C12 8 8 10 8 14C8 16 9.5 18 12 18C14.5 18 16 16 16 14C16 10 12 8 12 8Z" fill="currentColor"/>
+                    </svg>
+                    <h1>Nouvelle Réforme</h1>
+                </div>
+                <p class="header-subtitle">Contribuez à la transition écologique locale</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <form id="reform-form" class="reform-form">
+                <div class="form-header">
+                    <h2>Informations générales</h2>
+                    <span class="required-note">* Champs obligatoires</span>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="title" class="form-label">
+                            <span class="label-text">Titre de la réforme</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="title" 
+                            name="title" 
+                            class="form-input" 
+                            required 
+                            placeholder="Ex: Zone à Faibles Émissions dans le centre-ville"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city" class="form-label">
+                            <span class="label-text">Ville concernée</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="city" 
+                            name="city" 
+                            class="form-input" 
+                            required 
+                            placeholder="Paris, Lyon, Marseille..."
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date" class="form-label">
+                            <span class="label-text">Date de mise en œuvre</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="date" 
+                            id="date" 
+                            name="date" 
+                            class="form-input" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description" class="form-label">
+                            <span class="label-text">Description détaillée</span>
+                            <span class="required">*</span>
+                        </label>
+                        <textarea 
+                            id="description" 
+                            name="description" 
+                            class="form-textarea" 
+                            rows="5" 
+                            required 
+                            placeholder="Décrivez la réforme : objectifs, périmètre d'application, mesures concrètes..."
+                        ></textarea>
+                        <span class="helper-text">Minimum 50 caractères recommandés</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ecological_impact" class="form-label">
+                            <span class="label-text">Impact écologique</span>
+                            <span class="required">*</span>
+                        </label>
+                        <textarea 
+                            id="ecological_impact" 
+                            name="ecological_impact" 
+                            class="form-textarea" 
+                            rows="3" 
+                            required 
+                            placeholder="Ex: Réduction estimée de 15% des émissions de CO₂, amélioration de la qualité de l'air..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="economic_impact" class="form-label">
+                            <span class="label-text">Impact économique</span>
+                            <span class="required">*</span>
+                        </label>
+                        <textarea 
+                            id="economic_impact" 
+                            name="economic_impact" 
+                            class="form-textarea" 
+                            rows="3" 
+                            required 
+                            placeholder="Ex: Coût estimé de 2M€, création de 50 emplois, économies de 500k€/an..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="eco_score" class="form-label">
+                            <span class="label-text">Score écologique</span>
+                            <span class="required">*</span>
+                        </label>
+                        <div class="score-selector">
+                            <div class="score-option">
+                                <input type="radio" id="score-negative" name="eco_score" value="-100" required>
+                                <label for="score-negative" class="score-label negative">
+                                    <svg class="score-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M15 9L9 15M9 9L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span class="score-text">Très négatif</span>
+                                    <span class="score-value">-100 pts</span>
+                                </label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" id="score-bad" name="eco_score" value="-50" required>
+                                <label for="score-bad" class="score-label bad">
+                                    <svg class="score-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2L10.5 8.5L4 9L9 14L7.5 20.5L12 17L16.5 20.5L15 14L20 9L13.5 8.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M12 9V13M12 16H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span class="score-text">Négatif</span>
+                                    <span class="score-value">-50 pts</span>
+                                </label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" id="score-neutral" name="eco_score" value="0" required>
+                                <label for="score-neutral" class="score-label neutral">
+                                    <svg class="score-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span class="score-text">Neutre</span>
+                                    <span class="score-value">0 pt</span>
+                                </label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" id="score-good" name="eco_score" value="50" required>
+                                <label for="score-good" class="score-label good">
+                                    <svg class="score-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span class="score-text">Positif</span>
+                                    <span class="score-value">+50 pts</span>
+                                </label>
+                            </div>
+                            <div class="score-option">
+                                <input type="radio" id="score-excellent" name="eco_score" value="100" required>
+                                <label for="score-excellent" class="score-label excellent">
+                                    <svg class="score-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2L14.5 9.5L22 10L16.5 15L18 22.5L12 18.5L6 22.5L7.5 15L2 10L9.5 9.5L12 2Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span class="score-text">Excellent</span>
+                                    <span class="score-value">+100 pts</span>
+                                </label>
+                            </div>
+                        </div>
+                        <span class="helper-text">Évaluez l'impact global de la réforme sur l'environnement</span>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="tags" class="form-label">
+                            <span class="label-text">Catégories / Tags</span>
+                            <span class="required">*</span>
+                        </label>
+                        <div class="tags-container">
+                            <div class="tag-option">
+                                <input type="checkbox" id="tag-transport" name="tags" value="transport">
+                                <label for="tag-transport">Transport & Mobilité</label>
+                            </div>
+                            <div class="tag-option">
+                                <input type="checkbox" id="tag-energie" name="tags" value="energie">
+                                <label for="tag-energie">Énergie & Bâtiment</label>
+                            </div>
+                            <div class="tag-option">
+                                <input type="checkbox" id="tag-urbanisme" name="tags" value="urbanisme">
+                                <label for="tag-urbanisme">Urbanisme & Aménagement</label>
+                            </div>
+                            <div class="tag-option">
+                                <input type="checkbox" id="tag-dechets" name="tags" value="dechets">
+                                <label for="tag-dechets">Déchets & Économie circulaire</label>
+                            </div>
+                            <div class="tag-option">
+                                <input type="checkbox" id="tag-biodiversite" name="tags" value="biodiversite">
+                                <label for="tag-biodiversite">Biodiversité & Nature</label>
+                            </div>
+                            <div class="tag-option">
+                                <input type="checkbox" id="tag-eau" name="tags" value="eau">
+                                <label for="tag-eau">Eau & Ressources</label>
+                            </div>
+                        </div>
+                        <span class="helper-text">Sélectionnez une ou plusieurs catégories pertinentes</span>
+                    </div>
+                </div>
+
+                <div class="form-footer">
+                    <button type="reset" class="btn btn-secondary">
+                        <span>Réinitialiser</span>
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 11L12 14L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M21 12V19C21 20.1 20.1 21 19 21H5C3.9 21 3 20.1 3 19V5C3 3.9 3.9 3 5 3H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Enregistrer la réforme</span>
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2026 eco+ · Vers un avenir durable</p>
+        </div>
+    </footer>
+
+    <!-- Script pour gérer le formulaire -->
+    <script src="add.js"></script>
+</body>
+</html>
